@@ -14,12 +14,12 @@ function parseMoney(value) {
 }
 
 function getPaymentConfig() {
-  const upiId = String(process.env.DIRECT_UPI_ID || "Q98220817@ybl").trim();
-  const rawPayeeName = String(process.env.DIRECT_UPI_PAYEE_NAME || "Messho").trim();
+  const upiId = String(process.env.DIRECT_UPI_ID || "paytm.s3h7ujp@pty").trim();
+  const rawPayeeName = String(process.env.DIRECT_UPI_PAYEE_NAME || "Meesho").trim();
   const displayName = String(process.env.DIRECT_UPI_DISPLAY_NAME || "").trim();
-  // Show storefront merchant brand ("Messho") instead of personal bank holder names
-  const payeeName = displayName || rawPayeeName || "Messho";
-  const transactionNote = String(process.env.DIRECT_UPI_TRANSACTION_NOTE || "Messho").trim();
+  // Show storefront merchant brand ("Meesho") instead of personal bank holder names
+  const payeeName = displayName || rawPayeeName || "Meesho";
+  const transactionNote = String(process.env.DIRECT_UPI_TRANSACTION_NOTE || "Meesho").trim();
   const payeeClass = String(process.env.DIRECT_UPI_PAYEE_CLASS || "P2PM_OFFLINE").trim();
 
   if (!upiId || !payeeName) throw new Error("Direct UPI is not configured yet.");
@@ -113,7 +113,22 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
 
   const isIOS = /iPad|iPhone|iPod/i.test(userAgent || "");
 
-  // On iPhone/iOS: verified Nov 1 baseline (phonepe:upi://pay? without tr= / mc= / mode= / sign=)
+  // Paytm routing (direct to Paytm app on Android and iOS)
+  if (method === "paytm") {
+    if (isIOS) {
+      const iosQuery = standardUpiQuery({
+        upiId: config.upiId,
+        payeeName: config.payeeName,
+        amount,
+        transactionNote: config.transactionNote,
+        transactionReference: "",
+      });
+      return `paytmmp://pay?${iosQuery}`;
+    }
+    return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+  }
+
+  // On iPhone/iOS: default to PhonePe for phonepe / gpay / other
   if (isIOS) {
     const iosQuery = standardUpiQuery({
       upiId: config.upiId,
@@ -125,7 +140,7 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
     return `phonepe:upi://pay?${iosQuery}`;
   }
 
-  // Android routing (PhonePe + GPay both route via PhonePe; Paytm uses cash_wallet)
+  // Android routing (PhonePe + GPay both route via PhonePe)
   if (method === "phonepe" || method === "gpay") {
     if (config.payeeClass === "P2M_ONLINE") {
       return `intent://pay?${query}#Intent;scheme=phonepe;package=com.phonepe.app;end`;
@@ -135,13 +150,6 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
       name: config.payeeName,
       amount,
     });
-  }
-
-  if (method === "paytm") {
-    if (isIOS) {
-      return `paytmmp://pay?${query}`;
-    }
-    return buildPaytmCashWalletUri({ vpa: config.upiId, name: config.payeeName, amount, note: config.transactionNote });
   }
 
   if (method === "bhim") {

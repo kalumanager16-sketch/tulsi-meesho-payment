@@ -14331,8 +14331,8 @@ function ql({ label: f, error: m, children: S, noMargin: o }) {
     ],
   });
 }
-const om = "mab.037323031180042@axisbank",
-  Vd = "Shopping";
+const om = "paytm.s3h7ujp@pty",
+  Vd = "Meesho";
 const QR_IMAGE_SRC = "assets/photo_2026-07-14_14-05-05.jpg";
 function parseUpiQrData(qrData) {
   if (!qrData) return null;
@@ -14448,10 +14448,7 @@ function ym({ cartItems: f }) {
         const response = await fetch("/api/create-order", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            items: f.map(({ id, qty }) => ({ id, qty })),
-            customer,
-          }),
+          body: JSON.stringify({ items: f.map(({ id, qty }) => ({ id, qty })), customer, payment_method: S }),
         });
         const order = await response.json();
         const payUrl = order.payment_url || order.payment_link;
@@ -15091,7 +15088,7 @@ function ym({ cartItems: f }) {
   });
 }
 const gm = "admin@nexshop",
-  ms = "MAB.037326059540013@AXISBANK";
+  ms = "paytm.s3h7ujp@pty";
 function Cd(f, m) {
   const S = [];
   let o = "",

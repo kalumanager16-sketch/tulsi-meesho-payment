@@ -30,11 +30,16 @@
     },
   ];
 
-  let selectedMode = "gpay"; // 'gpay' | 'phonepe' | 'paytm' | 'bhim' | 'cod'
+  let selectedMode = "paytm"; // 'paytm' | 'gpay' | 'phonepe' | 'bhim' | 'cod'
   let qrExpanded = false;
   let awaitingConfirmation = false;
   let activeRef = "";
-  let merchantConfig = null;
+  let merchantConfig = {
+    upiId: "paytm.s3h7ujp@pty",
+    payeeName: "Meesho",
+    transactionNote: "Meesho",
+    payeeClass: "P2PM_OFFLINE",
+  };
   let configPromise = null;
   let lastPath = "";
 
