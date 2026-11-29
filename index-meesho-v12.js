@@ -12694,11 +12694,6 @@ function P1() {
           alt: "Biggest Brand Bash",
           className: "full-width-img",
         }),
-        u.jsx("img", {
-          src: "/images/banners/meesho_trust_strip.webp",
-          alt: "Maha Sale",
-          className: "full-width-img",
-        }),
         u.jsxs("div", {
           style: {
             background: "linear-gradient(90deg,#e53935,#b71c1c)",
@@ -12724,7 +12719,7 @@ function P1() {
           ],
         }),
         u.jsx("img", {
-          src: "https://cdn.shopify.com/s/files/1/0981/2262/9416/files/xwgyl_800_1.webp?v=1773923882",
+          src: "/images/banners/meesho_trust_strip.webp",
           alt: "Benefits",
           className: "full-width-img",
         }),
