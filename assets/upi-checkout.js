@@ -193,12 +193,9 @@
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
-    // Android: targeted package intents for PhonePe, GPay, Paytm, BHIM
-    if (method === "phonepe") {
+    // Android: GPay routes to PhonePe (since Google Pay blocks merchant web-intents)
+    if (method === "phonepe" || method === "gpay") {
       return `intent://pay?${query}#Intent;scheme=upi;package=com.phonepe.app;end`;
-    }
-    if (method === "gpay") {
-      return `intent://pay?${query}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
     }
     if (method === "paytm") {
       return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;

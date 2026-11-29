@@ -140,12 +140,9 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
     return `phonepe:upi://pay?${iosQuery}`;
   }
 
-  // Android routing (Package-locked intents for PhonePe, GPay, BHIM)
-  if (method === "phonepe") {
+  // Android routing (GPay routes to PhonePe)
+  if (method === "phonepe" || method === "gpay") {
     return `intent://pay?${query}#Intent;scheme=upi;package=com.phonepe.app;end`;
-  }
-  if (method === "gpay") {
-    return `intent://pay?${query}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
   }
 
   if (method === "bhim") {
