@@ -12690,7 +12690,7 @@ function P1() {
       className: "home-promo",
       children: [
         u.jsx("img", {
-          src: "/images/banners/banner_meesho_jackets.webp",
+          src: "/images/banners/banner_meesho_jackets.webp?v=2",
           alt: "Biggest Brand Bash",
           className: "full-width-img",
         }),
