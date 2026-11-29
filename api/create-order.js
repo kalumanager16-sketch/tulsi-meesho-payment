@@ -141,7 +141,7 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
     if (isIOS) {
       return `paytmmp://pay?${query}`;
     }
-    return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+    return buildPaytmCashWalletUri({ vpa: config.upiId, name: config.payeeName, amount, note: config.transactionNote });
   }
 
   if (method === "bhim") {
@@ -209,6 +209,7 @@ async function handler(req, res) {
       status: "PAYMENT_APP_OPENED",
       payment_method: method,
       payment_url: paymentUrl,
+      payment_link: paymentUrl,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Payment service is temporarily unavailable.";

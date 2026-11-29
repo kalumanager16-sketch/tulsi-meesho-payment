@@ -1,162 +1,532 @@
 [
   {
     "id": 1,
-    "name": "Burgundy Ombre Cord Jacket Combo",
+    "name": "Emmett | Men's Italian Suede Jacket",
     "price": 149
   },
   {
     "id": 2,
-    "name": "Brown Leather Zip Jacket Combo",
+    "name": "Albert | Men's Black Quilted Blazer",
     "price": 149
   },
   {
     "id": 3,
-    "name": "Black Red Racing Jacket Combo",
-    "price": 149
+    "name": "Alan | Men's Waterproof Windbreaker Jacket",
+    "price": 139
   },
   {
     "id": 4,
-    "name": "Black White Varsity Jacket Combo",
+    "name": "Rodney | Men's Beige Suede Effect Bomber",
     "price": 149
   },
   {
     "id": 5,
-    "name": "Burgundy Ribbed Quarter Zip Combo",
+    "name": "Paul | Men's Padded Jacket",
     "price": 139
   },
   {
     "id": 6,
-    "name": "Black Leather Zip Jacket Combo",
-    "price": 149
+    "name": "Malcolm | Men's Classic Button Up Lightweight Jacket",
+    "price": 129
   },
   {
     "id": 7,
-    "name": "Cream Club Rugby Sweat Combo",
-    "price": 119
+    "name": "Landon | Men's Camel Suede Jacket",
+    "price": 149
   },
   {
     "id": 8,
-    "name": "Colorblock Fleece Sweat Combo",
-    "price": 119
+    "name": "Duke | Men's Navy Blue Padded Jacket",
+    "price": 139
   },
   {
     "id": 9,
-    "name": "Green Cream Plaid Shacket Combo",
-    "price": 149
+    "name": "Bruce | Men's Gray Knit Jacket with Lining",
+    "price": 129
   },
   {
     "id": 10,
-    "name": "Brown Corduroy Zip Jacket Combo",
-    "price": 149
+    "name": "Braxton | Men's Jacket Water- and Windproof Fleece Lining",
+    "price": 129
   },
   {
     "id": 11,
-    "name": "Blue Cream Plaid Shacket Combo",
-    "price": 149
+    "name": "Barrett | Men's Hooded Outdoor Zip Jacket",
+    "price": 129
   },
   {
     "id": 12,
-    "name": "Black Stripe Rugby Sweat Combo",
-    "price": 119
+    "name": "Alec | Men's Cord Jacket",
+    "price": 129
   },
   {
     "id": 13,
-    "name": "Maple Leaf Ombre Sweater Combo",
-    "price": 139
+    "name": "Carson | Men's Lightweight Zip Jacket",
+    "price": 129
   },
   {
     "id": 14,
-    "name": "Black White Wave Sweatshirt Combo",
-    "price": 129
+    "name": "Walter | Men's Suede Bomber Jacket",
+    "price": 149
   },
   {
     "id": 15,
-    "name": "Olive Suede Utility Jacket Combo",
-    "price": 149
-  },
-  {
-    "id": 16,
-    "name": "Cream Moon Lace-Up Sweater Combo",
+    "name": "Russell | Men's Military Bomber Jacket",
     "price": 139
   },
   {
-    "id": 17,
-    "name": "Grey Stripe Rugby Sweat Combo",
-    "price": 119
-  },
-  {
-    "id": 18,
-    "name": "Olive Dip-Dye Knit Sweater Combo",
+    "id": 16,
+    "name": "Wade | Men's Waterproof Hooded Jacket",
     "price": 129
   },
   {
+    "id": 17,
+    "name": "Todd | Men's Thermal Winter Jacket",
+    "price": 139
+  },
+  {
+    "id": 18,
+    "name": "Ashton | Men's Zip Bomber Jacket",
+    "price": 139
+  },
+  {
     "id": 19,
-    "name": "Navy Cream Varsity Jacket Combo",
-    "price": 149
+    "name": "Jesse | Men's Baseball Collar Bomber Jacket",
+    "price": 139
   },
   {
     "id": 20,
-    "name": "Black White Windbreaker Combo",
+    "name": "Herb | Men's Striped Hem Bomber Jacket",
     "price": 139
   },
   {
     "id": 21,
-    "name": "Navy Frog-Button Track Jacket Combo",
-    "price": 139
-  },
-  {
-    "id": 22,
-    "name": "Skull Graphic Knit Sweater Combo",
-    "price": 139
-  },
-  {
-    "id": 23,
-    "name": "Black Red Distressed Knit Combo",
-    "price": 139
-  },
-  {
-    "id": 24,
-    "name": "White Ribbed Quarter Zip Combo",
-    "price": 139
-  },
-  {
-    "id": 25,
-    "name": "Cream Zip Work Jacket Combo",
-    "price": 149
-  },
-  {
-    "id": 26,
-    "name": "Black Zip Work Jacket Combo",
-    "price": 149
-  },
-  {
-    "id": 27,
-    "name": "Brown Suede Zip Jacket Combo",
-    "price": 149
-  },
-  {
-    "id": 28,
-    "name": "Grey Leather Zip Jacket Combo",
-    "price": 149
-  },
-  {
-    "id": 29,
-    "name": "Black Cream Cable Knit Combo",
-    "price": 139
-  },
-  {
-    "id": 30,
-    "name": "Cream Hero Stripe Rugby Combo",
+    "name": "Donald | Men's Wool Coat",
     "price": 119
   },
   {
-    "id": 31,
-    "name": "Pink Ombre Cable Polo Combo",
+    "id": 22,
+    "name": "Chuck | Men's Sturdy Military Jacket",
+    "price": 129
+  },
+  {
+    "id": 23,
+    "name": "Cole | Men's Retro Denim Jacket",
+    "price": 129
+  },
+  {
+    "id": 24,
+    "name": "Colby | Men's Lightweight Winter Jacket",
     "price": 139
   },
   {
-    "id": 32,
-    "name": "Blue Cable Knit Polo Combo",
+    "id": 1007,
+    "name": "Men's Reversible Regular Fit Reversible Jacket",
+    "price": 129
+  },
+  {
+    "id": 1008,
+    "name": "Men's Beige Quilted Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1009,
+    "name": "Men's Reversible Solid Brown&Grey Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1010,
+    "name": "Men's Solid Blue Regular Fit Denim Jacket",
+    "price": 129
+  },
+  {
+    "id": 1011,
+    "name": "Men's Beige Regular Fit Light Weight Jacket",
+    "price": 129
+  },
+  {
+    "id": 1012,
+    "name": "Men's Beige Regular Fit Non-Quilted Jacket",
+    "price": 149
+  },
+  {
+    "id": 1013,
+    "name": "Men's Brown Regular Fit Reversible Non-Quilted Jacket",
+    "price": 149
+  },
+  {
+    "id": 1014,
+    "name": "Men's Grey Regular Fit Quilted Jacket",
+    "price": 149
+  },
+  {
+    "id": 1015,
+    "name": "Men's Reversible Solid Black&Green Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1016,
+    "name": "Men's Silver Bomber Regular Fit Jacket",
     "price": 139
+  },
+  {
+    "id": 1017,
+    "name": "Men's Solid Black Regular Fit Denim Jacket",
+    "price": 129
+  },
+  {
+    "id": 1018,
+    "name": "Men's Brown Full Sleeve Jacket",
+    "price": 129
+  },
+  {
+    "id": 1019,
+    "name": "Men's Solid Black Hooded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1020,
+    "name": "Men's Solid Brown Regular Fit Cotton Jacket",
+    "price": 129
+  },
+  {
+    "id": 1021,
+    "name": "Men's Solid Green Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1022,
+    "name": "Men's Solid Maroon Regular Fit Bombar Jacket",
+    "price": 129
+  },
+  {
+    "id": 1023,
+    "name": "Men's Quilted Solid Wine Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1024,
+    "name": "Men's Solid Blue Bomber Regular Fit Jacket",
+    "price": 139
+  },
+  {
+    "id": 1025,
+    "name": "Men's Quilted Solid Blue Sleeveless Jacket",
+    "price": 149
+  },
+  {
+    "id": 1026,
+    "name": "Men's Solid Black/Green Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1027,
+    "name": "Mens's Reversible Quilted Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1028,
+    "name": "Men's Solid Black Bomber Regular Fit Jacket",
+    "price": 139
+  },
+  {
+    "id": 1029,
+    "name": "Men's Solid Red Hodded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1030,
+    "name": "Men's Solid Yellow Hodded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1031,
+    "name": "Men's Black Full Sleeve Jacket",
+    "price": 129
+  },
+  {
+    "id": 1032,
+    "name": "Men's Brown Regular Fit Quilted Jacket",
+    "price": 149
+  },
+  {
+    "id": 1033,
+    "name": "Men's Quilted Large Flap Sleeveless Jacket",
+    "price": 149
+  },
+  {
+    "id": 1034,
+    "name": "Men's Solid White/Green Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1035,
+    "name": "Men's Classic Black Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1036,
+    "name": "Men's Solid Blue Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1037,
+    "name": "Men's Solid Black Hodded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1038,
+    "name": "Men's Solid White Bomber Regular Fit Jacket",
+    "price": 139
+  },
+  {
+    "id": 1039,
+    "name": "Men's Solid Black Bomber Regular Fit Jacket",
+    "price": 139
+  },
+  {
+    "id": 1040,
+    "name": "Men's Solid Green Bomber Regular Fit Jacket",
+    "price": 139
+  },
+  {
+    "id": 1041,
+    "name": "Men's Solid Green Bomber Regular Fit Jacket",
+    "price": 139
+  },
+  {
+    "id": 1042,
+    "name": "Men's Quilted Solid Black Sleeveless Jacket",
+    "price": 149
+  },
+  {
+    "id": 1043,
+    "name": "Men's Solid Red Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1044,
+    "name": "Men's Solid Grey Hodded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1045,
+    "name": "Men's Black Regular Fit Sports Jacket",
+    "price": 129
+  },
+  {
+    "id": 1046,
+    "name": "Men's Blue Regular Fit Reversible Quilted Jacket",
+    "price": 149
+  },
+  {
+    "id": 1047,
+    "name": "Men's Solid Blue Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1048,
+    "name": "Men's Solid Denim Black Slim Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1049,
+    "name": "Men's Solid Denim Blue Slim Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1050,
+    "name": "Men's Black Full Sleeve Denim Jacket",
+    "price": 129
+  },
+  {
+    "id": 1051,
+    "name": "Men's Black Large Flap Sleeveless Jacket",
+    "price": 129
+  },
+  {
+    "id": 1052,
+    "name": "Men's Blue Quilted Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1053,
+    "name": "Men's Solid Green Hodded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1054,
+    "name": "Men's Black Quilted Puffer Jacket",
+    "price": 149
+  },
+  {
+    "id": 1055,
+    "name": "Men's Olive Green Quilted Sleeveless Jacket",
+    "price": 149
+  },
+  {
+    "id": 1056,
+    "name": "Men's Solid Grey Quilted Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1057,
+    "name": "Men's Blue Regular Fit Varsity Jacket",
+    "price": 139
+  },
+  {
+    "id": 1058,
+    "name": "Men's Black Regular Fit Varsity Jacket",
+    "price": 139
+  },
+  {
+    "id": 1059,
+    "name": "Men's Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1060,
+    "name": "Men's Reversible Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1061,
+    "name": "Men's Red Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1062,
+    "name": "Men's Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1063,
+    "name": "Men's White Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1064,
+    "name": "Men's White Regular Fit Bomber Jacket",
+    "price": 139
+  },
+  {
+    "id": 1065,
+    "name": "Men's Green Regular Fit Snap Button Jacket",
+    "price": 129
+  },
+  {
+    "id": 1066,
+    "name": "Men's Brown Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1067,
+    "name": "Men's Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1068,
+    "name": "Men's Green Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1069,
+    "name": "Men's Green Camouflage Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1070,
+    "name": "Men's Green Regular Fit Bomber Jacket",
+    "price": 139
+  },
+  {
+    "id": 1071,
+    "name": "Men's Green Regular Fit Hooded Jacket",
+    "price": 129
+  },
+  {
+    "id": 1072,
+    "name": "Men's Green Regular Fit Tweed Jacket",
+    "price": 129
+  },
+  {
+    "id": 1073,
+    "name": "Men's Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1074,
+    "name": "Men's Green Regular Fit Jacket Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1075,
+    "name": "Men's Beige Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1076,
+    "name": "Men's Green Quilted Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1077,
+    "name": "Men’s Black Hooded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1078,
+    "name": "Men’s Black and Tan Reversible Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1079,
+    "name": "Men’s Black and Grey Reversible Sleeveless Jacket",
+    "price": 129
+  },
+  {
+    "id": 1080,
+    "name": "Men's Reversible Sleeveless Jacket",
+    "price": 129
+  },
+  {
+    "id": 1081,
+    "name": "Men's Brown Suede Regular Fit Jacket",
+    "price": 149
+  },
+  {
+    "id": 1082,
+    "name": "Men’s Brown and Grey Reversible Sleeveless Jacket",
+    "price": 129
+  },
+  {
+    "id": 1083,
+    "name": "Men’s Grey Quilted Regular Fit Puffer Jacket",
+    "price": 149
+  },
+  {
+    "id": 1084,
+    "name": "Men’s Mid Blue Washed Denim Jacket",
+    "price": 129
+  },
+  {
+    "id": 1085,
+    "name": "Men’s Beige Hooded Regular Fit Jacket",
+    "price": 129
+  },
+  {
+    "id": 1086,
+    "name": "Men’s Maroon and Blue Reversible Sleeveless Jacket",
+    "price": 129
+  },
+  {
+    "id": 1087,
+    "name": "Men's Green Regular Fit Puffer Jacket",
+    "price": 129
+  },
+  {
+    "id": 1088,
+    "name": "Men's Reversible Regular Fit Jacket",
+    "price": 129
   }
 ]
