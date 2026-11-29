@@ -193,33 +193,28 @@
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
-    // Android: targeted package intents for Paytm, PhonePe, BHIM
+    // Android: targeted package intents for PhonePe, GPay, Paytm, BHIM
+    if (method === "phonepe") {
+      return `intent://pay?${query}#Intent;scheme=upi;package=com.phonepe.app;end`;
+    }
+    if (method === "gpay") {
+      return `intent://pay?${query}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
+    }
     if (method === "paytm") {
       return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
     }
-
-    if (method === "phonepe" || method === "gpay") {
-      if (config.payeeClass === "P2M_ONLINE") {
-        return `intent://pay?${query}#Intent;scheme=phonepe;package=com.phonepe.app;end`;
-      }
-      return buildPhonePeNativeUri({
-        vpa: config.upiId,
-        name: config.payeeName,
-        amount,
-      });
-    }
-
     if (method === "bhim") {
       return `intent://pay?${query}#Intent;scheme=upi;package=in.org.npci.upiapp;end`;
     }
 
-    return `upi://pay?${query}`;
+    return `intent://pay?${query}#Intent;scheme=upi;end`;
   }
 
   function launchDeepLinkSync(url) {
     try {
       const a = document.createElement("a");
       a.href = url;
+      a.target = "_top";
       a.rel = "noopener noreferrer";
       a.style.display = "none";
       document.body.appendChild(a);
@@ -236,6 +231,13 @@
         window.location.assign(url);
       }
     }
+    setTimeout(() => {
+      if (typeof document !== "undefined" && document.visibilityState === "visible") {
+        try {
+          window.location.href = url;
+        } catch (_) {}
+      }
+    }, 350);
   }
 
   function formatINR(num) {
