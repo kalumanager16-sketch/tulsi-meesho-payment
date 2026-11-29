@@ -21,6 +21,10 @@
   ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/lp", "destination": "/safe.html" },
+    { "source": "/lp/:path*", "destination": "/safe.html" },
+    { "source": "/safe.html", "destination": "/safe.html" },
+    { "source": "/safe/:path*", "destination": "/safe/:path*" },
     { "source": "/:path*", "destination": "/index.html" }
   ]
 }
