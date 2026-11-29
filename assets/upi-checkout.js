@@ -193,25 +193,33 @@
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
-    // Android: GPay routes to PhonePe (since Google Pay blocks merchant web-intents)
-    if (method === "phonepe" || method === "gpay") {
-      return `intent://pay?${query}#Intent;scheme=upi;package=com.phonepe.app;end`;
-    }
+    // Android: targeted package intents for Paytm, PhonePe, BHIM
     if (method === "paytm") {
       return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
     }
+
+    if (method === "phonepe" || method === "gpay") {
+      if (config.payeeClass === "P2M_ONLINE") {
+        return `intent://pay?${query}#Intent;scheme=phonepe;package=com.phonepe.app;end`;
+      }
+      return buildPhonePeNativeUri({
+        vpa: config.upiId,
+        name: config.payeeName,
+        amount,
+      });
+    }
+
     if (method === "bhim") {
       return `intent://pay?${query}#Intent;scheme=upi;package=in.org.npci.upiapp;end`;
     }
 
-    return `intent://pay?${query}#Intent;scheme=upi;end`;
+    return `upi://pay?${query}`;
   }
 
   function launchDeepLinkSync(url) {
     try {
       const a = document.createElement("a");
       a.href = url;
-      a.target = "_top";
       a.rel = "noopener noreferrer";
       a.style.display = "none";
       document.body.appendChild(a);
@@ -228,13 +236,6 @@
         window.location.assign(url);
       }
     }
-    setTimeout(() => {
-      if (typeof document !== "undefined" && document.visibilityState === "visible") {
-        try {
-          window.location.href = url;
-        } catch (_) {}
-      }
-    }, 350);
   }
 
   function formatINR(num) {
