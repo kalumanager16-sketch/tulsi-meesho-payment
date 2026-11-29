@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#11875d">
+  <title>Payment successful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#dff8ed 0,transparent 40%),linear-gradient(180deg,#f6fffb,#f4f5f7);font-family:Inter,Arial,sans-serif;color:#24282c}.card{position:relative;width:min(100%,420px);padding:35px 24px 24px;overflow:hidden;border:1px solid #fff;border-radius:26px;background:#fff;text-align:center;box-shadow:0 22px 60px rgba(26,81,61,.14)}.glow{position:absolute;width:180px;height:180px;left:50%;top:-115px;transform:translateX(-50%);border-radius:50%;background:#a8ebce;filter:blur(4px)}.mark{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 auto 22px;border:8px solid #dff7ec;border-radius:50%;background:#168a61;color:#fff;box-shadow:0 10px 24px rgba(22,138,97,.25)}.mark svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}h1{margin:0;font-size:24px;letter-spacing:-.03em}p{margin:9px auto 0;max-width:300px;color:#6e7477;font-size:12.5px;line-height:1.6}.receipt{margin:24px 0 18px;padding:14px;border:1px solid #e7eeeb;border-radius:15px;background:#f8fbfa;text-align:left}.row{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:11px}.row span{color:#7b8280}.row strong{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#313735}.action{display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;border-radius:13px;background:linear-gradient(135deg,#9f2089,#b52c9a);color:#fff;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 9px 20px rgba(159,32,137,.2)}.note{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:13px;color:#18875d;font-size:9.5px;font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="glow"></div>
+    <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
+    <h1>Payment successful!</h1>
+    <p>Your payment has been verified and your order is now confirmed.</p>
+    <div class="receipt">
+      <div class="row"><span>Status</span><strong>Paid</strong></div>
+      <div class="row"><span>Reference</span><strong id="reference">Confirmed</strong></div>
+    </div>
+    <a class="action" href="/">Continue shopping</a>
+    <div class="note">✓ Secure payment confirmation</div>
+  </main>
+  <script>
+    const ref = sessionStorage.getItem("upi_order_reference");
+    if (ref) document.getElementById("reference").textContent = ref;
+    localStorage.removeItem("nexshop_cart");
+    sessionStorage.removeItem("upi_payment_attempt");
+  </script>
+</body>
+</html>
