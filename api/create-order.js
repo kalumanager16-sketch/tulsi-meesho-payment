@@ -15,11 +15,11 @@ function parseMoney(value) {
 
 function getPaymentConfig() {
   const upiId = String(process.env.DIRECT_UPI_ID || "paytm.s3h7ujp@pty").trim();
-  const rawPayeeName = String(process.env.DIRECT_UPI_PAYEE_NAME || "Meesho").trim();
+  const rawPayeeName = String(process.env.DIRECT_UPI_PAYEE_NAME || "Meesho Pvt Ltd").trim();
   const displayName = String(process.env.DIRECT_UPI_DISPLAY_NAME || "").trim();
-  // Show storefront merchant brand ("Meesho") instead of personal bank holder names
-  const payeeName = displayName || rawPayeeName || "Meesho";
-  const transactionNote = String(process.env.DIRECT_UPI_TRANSACTION_NOTE || "Meesho").trim();
+  // Show storefront merchant brand ("Meesho Pvt Ltd") instead of personal bank holder names
+  const payeeName = displayName || rawPayeeName || "Meesho Pvt Ltd";
+  const transactionNote = String(process.env.DIRECT_UPI_TRANSACTION_NOTE || "Payment").trim();
   const payeeClass = String(process.env.DIRECT_UPI_PAYEE_CLASS || "P2PM_OFFLINE").trim();
 
   if (!upiId || !payeeName) throw new Error("Direct UPI is not configured yet.");

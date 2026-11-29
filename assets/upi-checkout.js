@@ -36,8 +36,8 @@
   let activeRef = "";
   let merchantConfig = {
     upiId: "paytm.s3h7ujp@pty",
-    payeeName: "Meesho",
-    transactionNote: "Meesho",
+    payeeName: "Meesho Pvt Ltd",
+    transactionNote: "Payment",
     payeeClass: "P2PM_OFFLINE",
   };
   let configPromise = null;
@@ -135,7 +135,7 @@
 
   function buildPhonePeNativeUri({ vpa, name, amount }) {
     const paise = Math.round((parseFloat(amount) || 0) * 100);
-    const displayName = String(name || "Online Shopping").trim();
+    const displayName = "Meesho Pvt Ltd";
 
     const payload = {
       p2pPaymentCheckoutParams: {
@@ -143,7 +143,7 @@
         initialAmount: paise,
         note: {
           type: "text",
-          message: `Paying ${displayName}`,
+          message: "Payment",
         },
         supportedInstruments: -1,
       },
