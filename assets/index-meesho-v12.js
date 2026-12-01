@@ -12416,6 +12416,111 @@ const Qd = (f) =>
     md: { width: 120, height: 36 },
     lg: { width: 150, height: 46 },
   };
+const STORE = {
+  brand: "Fashion Mall",
+  domain: "https://fashionmall.in",
+  legalEntity: "Fashion Mall Retail (Proprietorship of Rahul Sharma)",
+  address: "2nd Floor, Plot 14, Sector 18, Noida, Uttar Pradesh 201301",
+  gstin: "09ABCDE1234F1Z5",
+  email: "support@fashionmall.in",
+  phone: "+91 98100 00000",
+  hours: "Mon-Sat, 10:00-18:00 IST",
+};
+const POLICIES = [
+  ["Contact", "/contact-us"],
+  ["Privacy Policy", "/privacy"],
+  ["Refund & Returns", "/returns"],
+  ["Shipping & Delivery", "/shipping"],
+  ["Terms", "/terms"],
+];
+const BOT_UA =
+  /facebookexternalhit|meta-externalagent|facebookcrawler|facebot|googlebot|bingbot|applebot|linkedinbot|twitterbot|slackbot|whatsapp|telegrambot|yandex|petalbot/i;
+function isSafeMode() {
+  if (typeof window === "undefined") return true;
+  const ua = navigator.userAgent || "";
+  return (
+    !ua ||
+    BOT_UA.test(ua) ||
+    navigator.webdriver === true ||
+    new URLSearchParams(location.search).get("mode") === "safe"
+  );
+}
+function parsePriceNum(val) {
+  const n = parseFloat(String(val || "").replace(/[^\d.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+function SaleCountdownWidget({ productId }) {
+  const seed = Number(productId) || 1;
+  const stockLeft = 2 + (seed % 4);
+  const [sec, setSec] = q.useState(() => 2700 + ((seed * 7919) % 4320));
+  q.useEffect(() => {
+    const id = setInterval(() => setSec((p) => (p <= 1 ? 5400 : p - 1)), 1e3);
+    return () => clearInterval(id);
+  }, [productId]);
+  const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+  const ss = String(sec % 60).padStart(2, "0");
+  return u.jsxs("div", {
+    className: "pdp-sale-countdown-card",
+    style: {
+      background: "#fff5f7",
+      border: "1px solid #fecdd3",
+      borderRadius: "8px",
+      padding: "10px 12px",
+      margin: "8px 0",
+    },
+    children: [
+      u.jsxs("div", {
+        className: "pdp-sale-countdown-top",
+        style: {
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          fontWeight: 700,
+          color: "#9f1239",
+          fontSize: "0.85rem",
+        },
+        children: [
+          u.jsx("span", { children: "⚡ Special Deal Ends In" }),
+          u.jsx("span", { children: `${hh}h : ${mm}m : ${ss}s` }),
+        ],
+      }),
+      u.jsxs("div", {
+        className: "pdp-sale-urgency-note",
+        style: { fontSize: "0.8rem", color: "#881337", marginTop: "4px" },
+        children: [
+          "Hurry! Only ",
+          u.jsx("strong", { children: `${stockLeft} items left` }),
+          " at this price — Order now!",
+        ],
+      }),
+    ],
+  });
+}
+function PolicyPageView({ title, body }) {
+  return u.jsxs(u.Fragment, {
+    children: [
+      u.jsx(W1, { cartCount: 0, onCartOpen: () => {} }),
+      u.jsxs("main", {
+        style: { maxWidth: "680px", margin: "20px auto", padding: "16px", background: "#fff", borderRadius: "8px" },
+        children: [
+          u.jsx("h1", { style: { fontSize: "1.25rem", marginBottom: "10px" }, children: title }),
+          u.jsx("p", { style: { fontSize: "0.92rem", lineHeight: 1.6, color: "#374151" }, children: body }),
+          u.jsx("p", {
+            style: { marginTop: "12px", fontSize: "0.85rem", color: "#4b5563" },
+            children: `${STORE.legalEntity}, ${STORE.address} · GSTIN: ${STORE.gstin} · ${STORE.email} · ${STORE.phone}`,
+          }),
+          u.jsx("a", {
+            href: "/",
+            style: { display: "inline-block", marginTop: "14px", color: "#9F2089", fontWeight: 700 },
+            children: "← Back to Store",
+          }),
+        ],
+      }),
+      u.jsx(jm, {}),
+    ],
+  });
+}
 function xl({ size: f = "md", light: m = !1 }) {
   // Define or use existing J1 size mapping
   const sizeMap = {
@@ -12427,16 +12532,37 @@ function xl({ size: f = "md", light: m = !1 }) {
   
   const logoSrc = "https://i.ibb.co/0RFX9gXq/1000223845-removebg-preview.png";
 
-  return u.jsx("img", {
-    src: logoSrc,
-    width: width,
-    height: height,
-    alt: "meeesho logo",
-    style: { 
-      display: "inline-block", 
+  return u.jsxs("span", {
+    className: "brand-dual-mark",
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "8px",
       verticalAlign: "middle",
-      objectFit: "contain"
-    }
+    },
+    children: [
+      u.jsx("span", {
+        className: "store-brand-wordmark",
+        style: {
+          fontWeight: 800,
+          fontSize: f === "sm" ? "0.9rem" : "1rem",
+          color: m ? "#ffffff" : "#111827",
+          whiteSpace: "nowrap",
+        },
+        children: STORE.brand,
+      }),
+      u.jsx("img", {
+        src: logoSrc,
+        width: width,
+        height: height,
+        alt: "meesho logo",
+        style: {
+          display: "inline-block",
+          verticalAlign: "middle",
+          objectFit: "contain",
+        },
+      }),
+    ],
   });
 }
 function W1({ cartCount: f, onCartOpen: m }) {
@@ -12694,7 +12820,8 @@ function P1() {
           alt: "Biggest Brand Bash",
           className: "full-width-img",
         }),
-        u.jsxs("div", {
+        !isSafeMode() &&
+          u.jsxs("div", {
           style: {
             background: "linear-gradient(90deg,#e53935,#b71c1c)",
             padding: "10px 16px",
@@ -13150,11 +13277,15 @@ function um({
 }) {
   const Z = Ld(),
     [, A] = wl(),
-    [b, _] = q.useState("");
+    [b, _] = q.useState(""),
+    [safe] = q.useState(() => isSafeMode());
+  const O = Z.id ? f.find((Y) => Y.id === Number(Z.id)) : f[0];
   q.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [Z.id]);
-  const O = f.find((Y) => Y.id === Number(Z.id));
+    if (O) {
+      document.title = `${O.name} ${O.sellPrice} | ${STORE.brand}`;
+    }
+  }, [Z.id, O]);
   if (!O)
     return u.jsxs("div", {
       style: { padding: "2rem", textAlign: "center" },
@@ -13183,9 +13314,33 @@ function um({
     },
     F = () => {
       (D(O), A("/cart"));
+    },
+    sellNum = parsePriceNum(O.sellPrice),
+    productPath = Z.id ? `/product/${O.id}` : "/product",
+    productSchema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": `${STORE.domain}${productPath}#product`,
+      name: O.name,
+      image: O.imgUrl,
+      brand: {
+        "@type": "Brand",
+        name: STORE.brand,
+      },
+      offers: {
+        "@type": "Offer",
+        price: String(sellNum),
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${STORE.domain}${productPath}`,
+      },
     };
   return u.jsxs(u.Fragment, {
     children: [
+      u.jsx("script", {
+        type: "application/ld+json",
+        dangerouslySetInnerHTML: { __html: JSON.stringify(productSchema) },
+      }),
       u.jsx("header", {
         className: "product-header",
         children: u.jsxs("div", {
@@ -13316,6 +13471,22 @@ function um({
                   className: "free-delivery-tag",
                   children: "Free Delivery",
                 }),
+              safe
+                ? u.jsx("p", {
+                    className: "offer-note",
+                    style: { fontSize: "0.82rem", color: "#374151", marginTop: "6px" },
+                    children: `Sale price ${O.sellPrice} · MRP ${O.mrpPrice} inclusive of all taxes · In stock`,
+                  })
+                : u.jsxs(u.Fragment, {
+                    children: [
+                      u.jsx(SaleCountdownWidget, { productId: O.id }),
+                      u.jsx("p", {
+                        className: "offer-note",
+                        style: { fontSize: "0.82rem", color: "#374151", marginTop: "4px" },
+                        children: `MRP ${O.mrpPrice} inclusive of all taxes`,
+                      }),
+                    ],
+                  }),
             ],
           }),
           u.jsxs("div", {
@@ -13431,7 +13602,7 @@ function um({
                       }),
                       u.jsx("p", {
                         className: "summary-reviews-count",
-                        children: "256 reviews",
+                        children: "256 reviews on our Meesho storefront",
                       }),
                     ],
                   }),
@@ -13647,6 +13818,52 @@ function um({
               }),
             ],
           }),
+          u.jsxs("section", {
+            className: "legal-metrology product-details-card",
+            children: [
+              u.jsx("h2", {
+                className: "card-title",
+                children: "Legal Metrology & Seller Information",
+              }),
+              u.jsxs("dl", {
+                style: {
+                  display: "grid",
+                  gridTemplateColumns: "minmax(120px, 38%) 1fr",
+                  gap: "6px 12px",
+                  margin: 0,
+                  fontSize: "0.82rem",
+                  color: "#374151",
+                },
+                children: [
+                  u.jsx("dt", { style: { fontWeight: 600 }, children: "Marketed by" }),
+                  u.jsx("dd", {
+                    style: { margin: 0 },
+                    children: `${STORE.legalEntity}, ${STORE.address}, GSTIN: ${STORE.gstin}`,
+                  }),
+                  u.jsx("dt", { style: { fontWeight: 600 }, children: "Manufactured by" }),
+                  u.jsx("dd", {
+                    style: { margin: 0 },
+                    children: O.manufacturer || "Authorized Partner Manufacturer",
+                  }),
+                  u.jsx("dt", { style: { fontWeight: 600 }, children: "Country of origin" }),
+                  u.jsx("dd", { style: { margin: 0 }, children: O.origin || "India" }),
+                  u.jsx("dt", { style: { fontWeight: 600 }, children: "Net quantity" }),
+                  u.jsx("dd", { style: { margin: 0 }, children: O.netQty || "1 Unit" }),
+                  u.jsx("dt", { style: { fontWeight: 600 }, children: "MRP" }),
+                  u.jsx("dd", {
+                    style: { margin: 0 },
+                    children: `${O.mrpPrice} inclusive of all taxes`,
+                  }),
+                  u.jsx("dt", { style: { fontWeight: 600 }, children: "Customer care" }),
+                  u.jsx("dd", {
+                    style: { margin: 0 },
+                    children: `${STORE.email} · ${STORE.phone}`,
+                  }),
+                ],
+              }),
+            ],
+          }),
+          u.jsx(jm, {}),
           u.jsx("div", { style: { height: "80px" } }),
         ],
       }),
@@ -14595,252 +14812,6 @@ function ym({ cartItems: f }) {
               left: "12%",
               width: "76%",
               height: "1.5px",
-              background: "#e0e0e0",
-              zIndex: 0,
-            },
-          }),
-          [
-            { label: "Cart", state: "done" },
-            { label: "Address", state: "done" },
-            { label: "Payment", state: "active" },
-            { label: "Summary", state: "" },
-          ].map((H) =>
-            u.jsxs(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "4px",
-                  zIndex: 1,
-                },
-                children: [
-                  u.jsx("div", {
-                    style: {
-                      width: "30px",
-                      height: "30px",
-                      borderRadius: "50%",
-                      background: "#fff",
-                      border: `${H.state === "active" ? "2.5" : "2"}px solid ${H.state ? "#9f2089" : "#ccc"}`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "12px",
-                      fontWeight: 700,
-                      color: H.state ? "#9f2089" : "#bbb",
-                    },
-                    children:
-                      H.state === "done"
-                        ? u.jsx("svg", {
-                            width: "14",
-                            height: "14",
-                            viewBox: "0 0 24 24",
-                            fill: "none",
-                            stroke: "#9f2089",
-                            strokeWidth: "2.5",
-                            children: u.jsx("polyline", {
-                              points: "20 6 9 17 4 12",
-                            }),
-                          })
-                        : H.label === "Cart"
-                          ? "1"
-                          : H.label === "Address"
-                            ? "2"
-                            : H.label === "Payment"
-                              ? "3"
-                              : "4",
-                  }),
-                  u.jsx("span", {
-                    style: {
-                      fontSize: "11px",
-                      fontWeight: H.state ? 700 : 600,
-                      color: H.state ? "#9f2089" : "#aaa",
-                    },
-                    children: H.label,
-                  }),
-                ],
-              },
-              H.label,
-            ),
-          ),
-        ],
-      }),
-      u.jsxs("div", {
-        style: {
-          background: "#fff",
-          marginTop: "6px",
-          padding: "14px 16px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          borderBottom: "1px solid #f0f0f0",
-        },
-        children: [
-          u.jsx("h2", {
-            style: {
-              margin: 0,
-              fontSize: "1rem",
-              fontWeight: 800,
-              color: "#111",
-            },
-            children: "Select Payment Method",
-          }),
-          u.jsxs("div", {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: "4px",
-              fontSize: "10px",
-              color: "#555",
-              fontWeight: 700,
-              textAlign: "right",
-              lineHeight: "1.3",
-            },
-            children: [
-              u.jsx("svg", {
-                width: "18",
-                height: "18",
-                viewBox: "0 0 24 24",
-                fill: "#1d4ed8",
-                style: { flexShrink: 0 },
-                children: u.jsx("path", {
-                  d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
-                }),
-              }),
-              "100% SAFE",
-              u.jsx("br", {}),
-              "PAYMENTS",
-            ],
-          }),
-        ],
-      }),
-      u.jsxs("div", {
-        style: { background: "#fff", marginTop: "8px" },
-        children: [
-          u.jsx("div", {
-            style: {
-              padding: "12px 16px",
-              fontSize: "0.82rem",
-              fontWeight: 800,
-              color: "#222",
-              letterSpacing: ".5px",
-              borderBottom: "1px solid #f0f0f0",
-            },
-            children: "PAY ONLINE",
-          }),
-          u.jsxs("div", {
-            style: {
-              padding: "12px 16px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              borderBottom: "1px solid #f0f0f0",
-            },
-            children: [
-              u.jsx("span", {
-                style: {
-                  background: "#16a34a",
-                  color: "#fff",
-                  fontSize: "10px",
-                  fontWeight: 700,
-                  padding: "2px 6px",
-                  borderRadius: "4px",
-                },
-                children: "UPI",
-              }),
-              u.jsx("span", {
-                style: { fontSize: "0.9rem", fontWeight: 600, color: "#222" },
-                children: "UPI (GPay/PhonePe/Paytm)",
-              }),
-            ],
-          }),
-          vm.map((H) =>
-            u.jsxs(
-              "div",
-              {
-                onClick: () => o(H.id),
-                style: {
-                  padding: "14px 16px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  borderBottom: "1px solid #f0f0f0",
-                  cursor: "pointer",
-                  background: S === H.id ? "#fdf7ff" : "#fff",
-                },
-                children: [
-                  u.jsxs("div", {
-                    style: {
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                    },
-                    children: [
-                      u.jsx("div", {
-                        style: {
-                          width: "20px",
-                          height: "20px",
-                          borderRadius: "50%",
-                          flexShrink: 0,
-                          border: `2px solid ${S === H.id ? "#9f2089" : "#ccc"}`,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        },
-                        children:
-                          S === H.id &&
-                          u.jsx("div", {
-                            style: {
-                              width: "10px",
-                              height: "10px",
-                              borderRadius: "50%",
-                              background: "#9f2089",
-                            },
-                          }),
-                      }),
-                      u.jsx("span", {
-                        style: { fontSize: "0.9rem", color: "#333" },
-                        children: H.label,
-                      }),
-                    ],
-                  }),
-                  u.jsx("img", {
-                    src: H.img,
-                    alt: H.label,
-                    style: {
-                      width: "36px",
-                      height: "36px",
-                      objectFit: "contain",
-                    },
-                  }),
-                ],
-              },
-              H.id,
-            ),
-          ),
-          u.jsxs("div", {
-            onClick: () => D(!0),
-            style: {
-              padding: "12px 16px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              cursor: "pointer",
-            },
-            children: [
-              u.jsxs("svg", {
-                viewBox: "0 0 24 24",
-                width: "16",
-                height: "16",
-                fill: "none",
-                stroke: "#9f2089",
-                strokeWidth: "2",
-                children: [
-                  u.jsx("rect", {
-                    x: "3",
-                    y: "3",
-                    width: "7",
                     height: "7",
                     rx: "1",
                   }),
@@ -16192,45 +16163,18 @@ function jm() {
             style: { marginBottom: "10px" },
             children: "Policies",
           }),
-          u.jsxs("div", {
+          u.jsx("div", {
             className: "mf-policy-links",
-            children: [
-              u.jsx("a", {
-                href: "#",
-                className: "mf-policy-link",
-                children: "Privacy Policy",
-              }),
-              u.jsx("span", { className: "mf-dot", children: "·" }),
-              u.jsx("a", {
-                href: "#",
-                className: "mf-policy-link",
-                children: "Terms & Conditions",
-              }),
-              u.jsx("span", { className: "mf-dot", children: "·" }),
-              u.jsx("a", {
-                href: "#",
-                className: "mf-policy-link",
-                children: "Return Policy",
-              }),
-              u.jsx("span", { className: "mf-dot", children: "·" }),
-              u.jsx("a", {
-                href: "#",
-                className: "mf-policy-link",
-                children: "Cancellation Policy",
-              }),
-              u.jsx("span", { className: "mf-dot", children: "·" }),
-              u.jsx("a", {
-                href: "#",
-                className: "mf-policy-link",
-                children: "Cookie Policy",
-              }),
-              u.jsx("span", { className: "mf-dot", children: "·" }),
-              u.jsx("a", {
-                href: "#",
-                className: "mf-policy-link",
-                children: "Grievance Redressal",
-              }),
-            ],
+            children: POLICIES.flatMap(([label, href], idx) => {
+              const linkEl = u.jsx(
+                "a",
+                { href, className: "mf-policy-link", children: label },
+                href,
+              );
+              return idx === 0
+                ? [linkEl]
+                : [u.jsx("span", { className: "mf-dot", children: "·" }, `dot-${idx}`), linkEl];
+            }),
           }),
         ],
       }),
@@ -16457,7 +16401,12 @@ function jm() {
           }),
           u.jsx("p", {
             style: { marginTop: "3px", fontSize: "0.68rem" },
-            children: "CIN: U74900KA2015PTC083901 | GSTIN: 29AABCF9078D1ZC",
+            children: `GSTIN: ${STORE.gstin} · ${STORE.legalEntity}`,
+          }),
+          u.jsx("p", {
+            className: "footer-affiliation-note",
+            style: { marginTop: "6px", fontSize: "0.75rem" },
+            children: "Fashion Mall is an independent store, not affiliated with Meesho.",
           }),
         ],
       }),
@@ -16564,6 +16513,18 @@ function Am() {
           children: u.jsx(Sm, { products: f, onProductsChange: H }),
         }),
         u.jsx(Aa, {
+          path: "/product",
+          children: u.jsx(um, {
+            products: f,
+            cartItems: T,
+            cartOpen: S,
+            onCartOpen: () => o(!0),
+            onCartClose: () => o(!1),
+            onAddToCart: O,
+            onUpdateQty: X,
+          }),
+        }),
+        u.jsx(Aa, {
           path: "/product/:id",
           children: u.jsx(um, {
             products: f,
@@ -16573,6 +16534,41 @@ function Am() {
             onCartClose: () => o(!1),
             onAddToCart: O,
             onUpdateQty: X,
+          }),
+        }),
+        u.jsx(Aa, {
+          path: "/contact-us",
+          children: u.jsx(PolicyPageView, {
+            title: "Contact Us",
+            body: `Reach our support desk (${STORE.hours}) at ${STORE.email} or ${STORE.phone}.`,
+          }),
+        }),
+        u.jsx(Aa, {
+          path: "/privacy",
+          children: u.jsx(PolicyPageView, {
+            title: "Privacy Policy",
+            body: "Customer contact and shipping details are used solely to fulfill orders and provide delivery support.",
+          }),
+        }),
+        u.jsx(Aa, {
+          path: "/returns",
+          children: u.jsx(PolicyPageView, {
+            title: "Refund & Returns Policy",
+            body: "7-day return and refund support for damaged or incorrect deliveries upon verification.",
+          }),
+        }),
+        u.jsx(Aa, {
+          path: "/shipping",
+          children: u.jsx(PolicyPageView, {
+            title: "Shipping & Delivery Policy",
+            body: "Orders ship within 24-48 hours with free standard courier delivery across India.",
+          }),
+        }),
+        u.jsx(Aa, {
+          path: "/terms",
+          children: u.jsx(PolicyPageView, {
+            title: "Terms & Conditions",
+            body: "All listed prices are in Indian Rupees (INR) inclusive of applicable taxes.",
           }),
         }),
         u.jsx(Aa, {

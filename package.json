@@ -1,0 +1,23 @@
+{
+  "name": "tulsi-meesho-payment-kalumanager",
+  "version": "1.0.0",
+  "main": "index-meesho-v12.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kalumanager16-sketch/tulsi-meesho-payment.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kalumanager16-sketch/tulsi-meesho-payment/issues"
+  },
+  "homepage": "https://github.com/kalumanager16-sketch/tulsi-meesho-payment#readme",
+  "description": "",
+  "dependencies": {
+    "@vercel/edge": "^1.3.3"
+  }
+}
