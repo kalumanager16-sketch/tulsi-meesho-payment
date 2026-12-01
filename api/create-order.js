@@ -113,31 +113,25 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
 
   const isIOS = /iPad|iPhone|iPod/i.test(userAgent || "");
 
-  // Paytm routing (direct to Paytm app on Android and iOS)
-  if (method === "paytm") {
-    if (isIOS) {
-      const iosQuery = standardUpiQuery({
-        upiId: config.upiId,
-        payeeName: config.payeeName,
-        amount,
-        transactionNote: config.transactionNote,
-        transactionReference: "",
-      });
-      return `paytmmp://pay?${iosQuery}`;
-    }
-    return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
-  }
-
-  // On iPhone/iOS: default to PhonePe for phonepe / gpay / other
+  // On iPhone/iOS: route all UPI taps cleanly via verified PhonePe iOS scheme (no tr=, mc=, mode=, sign=)
   if (isIOS) {
+    const cleanNote =
+      !config.transactionNote || /^Order\b/i.test(config.transactionNote)
+        ? config.payeeName
+        : config.transactionNote;
     const iosQuery = standardUpiQuery({
       upiId: config.upiId,
       payeeName: config.payeeName,
       amount,
-      transactionNote: config.transactionNote,
+      transactionNote: cleanNote,
       transactionReference: "",
     });
     return `phonepe:upi://pay?${iosQuery}`;
+  }
+
+  // Paytm routing on Android
+  if (method === "paytm") {
+    return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
   }
 
   // Android routing (PhonePe + GPay both route via PhonePe)

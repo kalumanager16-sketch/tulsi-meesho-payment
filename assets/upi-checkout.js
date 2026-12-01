@@ -30,16 +30,11 @@
     },
   ];
 
-  let selectedMode = "paytm"; // 'paytm' | 'gpay' | 'phonepe' | 'bhim' | 'cod'
+  let selectedMode = "phonepe"; // 'phonepe' | 'gpay' | 'paytm' | 'bhim' | 'cod'
   let qrExpanded = false;
   let awaitingConfirmation = false;
   let activeRef = "";
-  let merchantConfig = {
-    upiId: "paytm.s3h7ujp@pty",
-    payeeName: "Meesho Pvt Ltd",
-    transactionNote: "Payment",
-    payeeClass: "P2PM_OFFLINE",
-  };
+  let merchantConfig = null;
   let configPromise = null;
   let lastPath = "";
 
@@ -135,7 +130,7 @@
 
   function buildPhonePeNativeUri({ vpa, name, amount }) {
     const paise = Math.round((parseFloat(amount) || 0) * 100);
-    const displayName = "Meesho Pvt Ltd";
+    const displayName = String(name || "Online Shopping").trim();
 
     const payload = {
       p2pPaymentCheckoutParams: {
@@ -178,18 +173,19 @@
       tr,
     });
 
-    // iOS: verified PhonePe / Paytm URL schemes
+    // iOS: route all UPI taps cleanly via verified PhonePe iOS scheme (no tr=, mc=, mode=, sign=)
     if (isIOSDevice()) {
+      const cleanNote =
+        !config.transactionNote || /^Order\b/i.test(config.transactionNote)
+          ? config.payeeName
+          : config.transactionNote;
       const iosQuery = standardUpiQuery({
         upiId: config.upiId,
         payeeName: config.payeeName,
         amount,
-        transactionNote: config.transactionNote,
+        transactionNote: cleanNote,
         tr: "",
       });
-      if (method === "paytm") {
-        return `paytmmp://pay?${iosQuery}`;
-      }
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
@@ -218,23 +214,9 @@
 
   function launchDeepLinkSync(url) {
     try {
-      const a = document.createElement("a");
-      a.href = url;
-      a.rel = "noopener noreferrer";
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        try {
-          if (a.parentNode) a.parentNode.removeChild(a);
-        } catch {}
-      }, 500);
+      window.location.href = url;
     } catch {
-      try {
-        window.location.href = url;
-      } catch {
-        window.location.assign(url);
-      }
+      window.location.assign(url);
     }
   }
 
@@ -301,17 +283,9 @@
     const tr = `ND${Date.now()}`;
     activeRef = tr;
 
-    // Prevent Instagram/Facebook iOS WKWebView error ("There was a problem while loading this website")
+    // On iOS Meta In-App Browser keep QR expanded as fallback, but still trigger deep link synchronously
     if (isMetaInAppIOS()) {
       qrExpanded = true;
-      renderCheckout(container);
-      const qrSection = container.querySelector(".dupi-qr-section");
-      if (qrSection) qrSection.scrollIntoView({ behavior: "smooth", block: "center" });
-      showStatusError(
-        container,
-        "Instagram blocks auto-opening PhonePe on iPhone. Tap ⋯ (top right) → Open in Safari, or pay using the QR Code / UPI ID below."
-      );
-      return;
     }
 
     // Launch synchronously if config is prefetched (essential for iOS Safari)
