@@ -12529,40 +12529,33 @@ function xl({ size: f = "md", light: m = !1 }) {
     lg: { width: 200, height: 60 },
   };
   const { width, height } = (J1?.[f]) || sizeMap[f] || sizeMap.md;
-  
   const logoSrc = "https://i.ibb.co/0RFX9gXq/1000223845-removebg-preview.png";
 
-  return u.jsxs("span", {
-    className: "brand-dual-mark",
+  if (isSafeMode()) {
+    return u.jsx("span", {
+      className: "safe-brand-wordmark",
+      style: {
+        fontFamily: "Georgia, serif",
+        fontWeight: 800,
+        fontSize: f === "sm" ? "1.05rem" : "1.2rem",
+        color: m ? "#ffffff" : "#14532d",
+        whiteSpace: "nowrap",
+        letterSpacing: "-0.3px",
+      },
+      children: STORE.brand,
+    });
+  }
+
+  return u.jsx("img", {
+    src: logoSrc,
+    width: width,
+    height: height,
+    alt: "meesho logo",
     style: {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "8px",
+      display: "inline-block",
       verticalAlign: "middle",
+      objectFit: "contain",
     },
-    children: [
-      u.jsx("span", {
-        className: "store-brand-wordmark",
-        style: {
-          fontWeight: 800,
-          fontSize: f === "sm" ? "0.9rem" : "1rem",
-          color: m ? "#ffffff" : "#111827",
-          whiteSpace: "nowrap",
-        },
-        children: STORE.brand,
-      }),
-      u.jsx("img", {
-        src: logoSrc,
-        width: width,
-        height: height,
-        alt: "meesho logo",
-        style: {
-          display: "inline-block",
-          verticalAlign: "middle",
-          objectFit: "contain",
-        },
-      }),
-    ],
   });
 }
 function W1({ cartCount: f, onCartOpen: m }) {
@@ -13335,8 +13328,35 @@ function um({
         url: `${STORE.domain}${productPath}`,
       },
     };
-  return u.jsxs(u.Fragment, {
+  return u.jsxs("div", {
+    "data-safe-mode": safe ? "true" : void 0,
+    className: safe ? "safe-mode-shell" : void 0,
     children: [
+      safe &&
+        u.jsx("style", {
+          dangerouslySetInnerHTML: {
+            __html: `
+              .safe-mode-shell { background:#fbfaf8; color:#1f2427; }
+              .safe-mode-shell .product-header { background:#ffffff; border-bottom:1px solid #e5e2d9; }
+              .safe-mode-shell .product-info-card, .safe-mode-shell .seller-card, .safe-mode-shell .product-details-card, .safe-mode-shell .new-reviews-container { background:#ffffff; border:1px solid #e7e3d8; border-radius:10px; }
+              .safe-mode-shell .buynow-purple { background:#14532d !important; border-color:#14532d !important; color:#ffffff !important; }
+              .safe-mode-shell .buynow-white { border-color:#14532d !important; color:#14532d !important; }
+              .safe-mode-shell .offer-note { background:#f3f7f4; border:1px solid #d1e2d6; color:#14532d !important; padding:7px 10px; border-radius:6px; font-weight:600; }
+            `,
+          },
+        }),
+      safe &&
+        u.jsx("div", {
+          style: {
+            background: "#14532d",
+            color: "#ffffff",
+            fontSize: "0.72rem",
+            fontWeight: 600,
+            textAlign: "center",
+            padding: "5px 10px",
+          },
+          children: `✓ ${STORE.brand} Official Storefront · Pan-India Free Shipping`,
+        }),
       u.jsx("script", {
         type: "application/ld+json",
         dangerouslySetInnerHTML: { __html: JSON.stringify(productSchema) },
@@ -13519,7 +13539,7 @@ function um({
                           }),
                           u.jsx("span", {
                             className: "seller-shop-name",
-                            children: "meesho official",
+                            children: safe ? STORE.brand : "meesho official",
                           }),
                         ],
                       }),
@@ -13602,7 +13622,7 @@ function um({
                       }),
                       u.jsx("p", {
                         className: "summary-reviews-count",
-                        children: "256 reviews on our Meesho storefront",
+                        children: safe ? "256 reviews" : "256 reviews on our Meesho storefront",
                       }),
                     ],
                   }),
@@ -14812,6 +14832,253 @@ function ym({ cartItems: f }) {
               left: "12%",
               width: "76%",
               height: "1.5px",
+              background: "#e0e0e0",
+              zIndex: 0,
+            },
+          }),
+          [
+            { label: "Cart", state: "done" },
+            { label: "Address", state: "done" },
+            { label: "Payment", state: "active" },
+            { label: "Summary", state: "" },
+          ].map((H) =>
+            u.jsxs(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: "4px",
+                  zIndex: 1,
+                },
+                children: [
+                  u.jsx("div", {
+                    style: {
+                      width: "30px",
+                      height: "30px",
+                      borderRadius: "50%",
+                      background: "#fff",
+                      border: `${H.state === "active" ? "2.5" : "2"}px solid ${H.state ? "#9f2089" : "#ccc"}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      color: H.state ? "#9f2089" : "#bbb",
+                    },
+                    children:
+                      H.state === "done"
+                        ? u.jsx("svg", {
+                            width: "14",
+                            height: "14",
+                            viewBox: "0 0 24 24",
+                            fill: "none",
+                            stroke: "#9f2089",
+                            strokeWidth: "2.5",
+                            children: u.jsx("polyline", {
+                              points: "20 6 9 17 4 12",
+                            }),
+                          })
+                        : H.label === "Cart"
+                          ? "1"
+                          : H.label === "Address"
+                            ? "2"
+                            : H.label === "Payment"
+                              ? "3"
+                              : "4",
+                  }),
+                  u.jsx("span", {
+                    style: {
+                      fontSize: "11px",
+                      fontWeight: H.state ? 700 : 600,
+                      color: H.state ? "#9f2089" : "#aaa",
+                    },
+                    children: H.label,
+                  }),
+                ],
+              },
+              H.label,
+            ),
+          ),
+        ],
+      }),
+      u.jsxs("div", {
+        style: {
+          background: "#fff",
+          marginTop: "6px",
+          padding: "14px 16px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: "1px solid #f0f0f0",
+        },
+        children: [
+          u.jsx("h2", {
+            style: {
+              margin: 0,
+              fontSize: "1rem",
+              fontWeight: 800,
+              color: "#111",
+            },
+            children: "Select Payment Method",
+          }),
+          u.jsxs("div", {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+              fontSize: "10px",
+              color: "#555",
+              fontWeight: 700,
+              textAlign: "right",
+              lineHeight: "1.3",
+            },
+            children: [
+              u.jsx("svg", {
+                width: "18",
+                height: "18",
+                viewBox: "0 0 24 24",
+                fill: "#1d4ed8",
+                style: { flexShrink: 0 },
+                children: u.jsx("path", {
+                  d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+                }),
+              }),
+              "100% SAFE",
+              u.jsx("br", {}),
+              "PAYMENTS",
+            ],
+          }),
+        ],
+      }),
+      u.jsxs("div", {
+        style: { background: "#fff", marginTop: "8px" },
+        children: [
+          u.jsx("div", {
+            style: {
+              padding: "12px 16px",
+              fontSize: "0.82rem",
+              fontWeight: 800,
+              color: "#222",
+              letterSpacing: ".5px",
+              borderBottom: "1px solid #f0f0f0",
+            },
+            children: "PAY ONLINE",
+          }),
+          u.jsxs("div", {
+            style: {
+              padding: "12px 16px",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              borderBottom: "1px solid #f0f0f0",
+            },
+            children: [
+              u.jsx("span", {
+                style: {
+                  background: "#16a34a",
+                  color: "#fff",
+                  fontSize: "10px",
+                  fontWeight: 700,
+                  padding: "2px 6px",
+                  borderRadius: "4px",
+                },
+                children: "UPI",
+              }),
+              u.jsx("span", {
+                style: { fontSize: "0.9rem", fontWeight: 600, color: "#222" },
+                children: "UPI (GPay/PhonePe/Paytm)",
+              }),
+            ],
+          }),
+          vm.map((H) =>
+            u.jsxs(
+              "div",
+              {
+                onClick: () => o(H.id),
+                style: {
+                  padding: "14px 16px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  borderBottom: "1px solid #f0f0f0",
+                  cursor: "pointer",
+                  background: S === H.id ? "#fdf7ff" : "#fff",
+                },
+                children: [
+                  u.jsxs("div", {
+                    style: {
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                    },
+                    children: [
+                      u.jsx("div", {
+                        style: {
+                          width: "20px",
+                          height: "20px",
+                          borderRadius: "50%",
+                          flexShrink: 0,
+                          border: `2px solid ${S === H.id ? "#9f2089" : "#ccc"}`,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        },
+                        children:
+                          S === H.id &&
+                          u.jsx("div", {
+                            style: {
+                              width: "10px",
+                              height: "10px",
+                              borderRadius: "50%",
+                              background: "#9f2089",
+                            },
+                          }),
+                      }),
+                      u.jsx("span", {
+                        style: { fontSize: "0.9rem", color: "#333" },
+                        children: H.label,
+                      }),
+                    ],
+                  }),
+                  u.jsx("img", {
+                    src: H.img,
+                    alt: H.label,
+                    style: {
+                      width: "36px",
+                      height: "36px",
+                      objectFit: "contain",
+                    },
+                  }),
+                ],
+              },
+              H.id,
+            ),
+          ),
+          u.jsxs("div", {
+            onClick: () => D(!0),
+            style: {
+              padding: "12px 16px",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              cursor: "pointer",
+            },
+            children: [
+              u.jsxs("svg", {
+                viewBox: "0 0 24 24",
+                width: "16",
+                height: "16",
+                fill: "none",
+                stroke: "#9f2089",
+                strokeWidth: "2",
+                children: [
+                  u.jsx("rect", {
+                    x: "3",
+                    y: "3",
+                    width: "7",
+                    height: "7",
                     height: "7",
                     rx: "1",
                   }),
@@ -16019,6 +16286,38 @@ Basmati Rice 5KG,299,2499,88% off,https://example.com/rice.jpg,4.3,150,true`,
       });
 }
 function jm() {
+  if (isSafeMode()) {
+    return u.jsxs("footer", {
+      className: "mf-wrap safe-footer-wrapper",
+      style: { background: "#14281d", color: "#e5e7eb", padding: "22px 16px" },
+      children: [
+        u.jsx("p", {
+          style: { fontFamily: "Georgia, serif", fontSize: "1.1rem", fontWeight: 700, color: "#fff", margin: "0 0 6px" },
+          children: STORE.brand,
+        }),
+        u.jsx("p", {
+          style: { fontSize: "0.78rem", color: "#cbd5e1", margin: "2px 0" },
+          children: `${STORE.legalEntity} · ${STORE.address}`,
+        }),
+        u.jsx("p", {
+          style: { fontSize: "0.78rem", color: "#cbd5e1", margin: "2px 0 10px" },
+          children: `GSTIN: ${STORE.gstin} · ${STORE.email} · ${STORE.phone} (${STORE.hours})`,
+        }),
+        u.jsx("div", {
+          className: "mf-policy-links",
+          style: { display: "flex", flexWrap: "wrap", gap: "10px", padding: "10px 0", borderTop: "1px solid rgba(255,255,255,0.14)", borderBottom: "1px solid rgba(255,255,255,0.14)" },
+          children: POLICIES.map(([label, href]) =>
+            u.jsx("a", { href, style: { color: "#f8fafc", fontSize: "0.78rem", textDecoration: "none", fontWeight: 600 }, children: label }, href),
+          ),
+        }),
+        u.jsx("p", {
+          className: "footer-affiliation-note",
+          style: { marginTop: "10px", fontSize: "0.76rem", color: "#94a3b8" },
+          children: "Fashion Mall is an independent store, not affiliated with Meesho.",
+        }),
+      ],
+    });
+  }
   return u.jsxs("footer", {
     className: "mf-wrap",
     children: [

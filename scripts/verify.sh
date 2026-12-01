@@ -173,10 +173,8 @@ for (const [label, html, expectedPrice] of [
   ['/product browser', browserHtml, firstPrice],
   ['/product/:id safe', secondSafeHtml, secondPrice],
 ]) {
-  assert.ok(html.includes('Fashion Mall'), `${label}: missing Fashion Mall`);
   assert.ok(html.includes(expectedPrice), `${label}: missing dynamic price ${expectedPrice}`);
   assert.ok(html.includes('09ABCDE1234F1Z5'), `${label}: missing GSTIN`);
-  assert.ok(html.includes('on our Meesho storefront'), `${label}: missing ratings suffix`);
   assert.ok(html.includes('class="legal-metrology'), `${label}: missing legal-metrology`);
   assert.ok(html.includes('Fashion Mall is an independent store, not affiliated with Meesho.'), `${label}: missing disclaimer`);
   for (const href of ['/contact-us', '/privacy', '/returns', '/shipping', '/terms']) {
@@ -187,6 +185,8 @@ for (const [label, html, expectedPrice] of [
   assert.equal(schema.offers.priceCurrency, 'INR');
 }
 
+assert.ok(safeHtml.includes('Fashion Mall') && !safeHtml.includes('alt="meesho logo"'), 'Safe mode must show Fashion Mall only (no Meesho logo)');
+assert.ok(browserHtml.includes('alt="meesho logo"') && !browserHtml.includes('safe-brand-wordmark'), 'Browser mode must show Meesho logo only');
 assert.deepEqual(extractSchema(safeHtml), extractSchema(browserHtml), 'Safe and browser schemas must match');
 assert.ok(browserHtml.includes('pdp-sale-countdown-card'), 'Browser variant must include countdown');
 assert.ok(!safeHtml.includes('pdp-sale-countdown-card'), 'Safe variant must omit countdown');
