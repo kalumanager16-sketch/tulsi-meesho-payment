@@ -30,6 +30,12 @@
     },
   ];
 
+  const DEFAULT_MERCHANT_CONFIG = {
+    upiId: "paytm.s3h7ujp@pty",
+    payeeName: "Online Shopping",
+    transactionNote: "Payment",
+    payeeClass: "P2PM_OFFLINE",
+  };
   let selectedMode = "phonepe"; // 'phonepe' | 'gpay' | 'paytm' | 'bhim' | 'cod'
   let qrExpanded = false;
   let awaitingConfirmation = false;
@@ -298,62 +304,34 @@
       qrExpanded = true;
     }
 
-    // Launch synchronously if config is prefetched (essential for iOS Safari)
-    if (merchantConfig) {
-      const paymentUrl = buildClientPaymentUrl(selectedMode, amount, merchantConfig, tr);
-      if (paymentUrl === "phonepe://") {
-        try {
-          navigator?.clipboard?.writeText?.(merchantConfig.upiId);
-        } catch {}
-        qrExpanded = true;
-      }
-      sessionStorage.setItem("upi_payment_attempt", tr);
-      sessionStorage.setItem("upi_order_reference", tr);
-      launchDeepLinkSync(paymentUrl);
-      awaitingConfirmation = true;
-      renderCheckout(container);
-
-      submitOrderToApi(cart, customer, selectedMode).catch((err) => {
-        console.warn("Order log notice:", err);
-      });
-      return;
+    // Launch synchronously using fetched Vercel config or safe fallback (essential for iOS Safari)
+    const activeConfig = merchantConfig || DEFAULT_MERCHANT_CONFIG;
+    const paymentUrl = buildClientPaymentUrl(selectedMode, amount, activeConfig, tr);
+    if (paymentUrl === "phonepe://") {
+      try {
+        navigator?.clipboard?.writeText?.(activeConfig.upiId);
+      } catch {}
+      qrExpanded = true;
     }
+    sessionStorage.setItem("upi_payment_attempt", tr);
+    sessionStorage.setItem("upi_order_reference", tr);
+    launchDeepLinkSync(paymentUrl);
+    awaitingConfirmation = true;
+    renderCheckout(container);
 
-    const btn = container.querySelector(".dupi-primary-btn");
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "Opening UPI App...";
-    }
-
-    submitOrderToApi(cart, customer, selectedMode)
-      .then((res) => {
-        if (!res?.payment_url) throw new Error("Unable to generate payment link.");
-        activeRef = res.transaction_reference || tr;
-        sessionStorage.setItem("upi_payment_attempt", activeRef);
-        sessionStorage.setItem("upi_order_reference", activeRef);
-        awaitingConfirmation = true;
-        renderCheckout(container);
-        launchDeepLinkSync(res.payment_url);
-      })
-      .catch((err) => {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = `Pay ${formatINR(amount)} Securely`;
-        }
-        showStatusError(container, err.message || "Unable to start UPI payment.");
-      });
+    submitOrderToApi(cart, customer, selectedMode).catch((err) => {
+      console.warn("Order log notice:", err);
+    });
   }
 
   function renderQrMarkup(amount) {
     if (!qrExpanded) return "";
-    if (!merchantConfig) {
-      return `<div class="dupi-qr-box"><p class="dupi-qr-loading">Loading secure QR...</p></div>`;
-    }
+    const activeConfig = merchantConfig || DEFAULT_MERCHANT_CONFIG;
     const upiStr = `upi://pay?${standardUpiQuery({
-      upiId: merchantConfig.upiId,
-      payeeName: merchantConfig.payeeName,
+      upiId: activeConfig.upiId,
+      payeeName: activeConfig.payeeName,
       amount,
-      transactionNote: merchantConfig.transactionNote,
+      transactionNote: activeConfig.transactionNote,
     })}`;
     const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiStr)}`;
 
@@ -366,7 +344,7 @@
           <p class="dupi-qr-amount">Scan &amp; Pay <strong>${formatINR(amount)}</strong></p>
           <p class="dupi-qr-hint">Open PhonePe, GPay, Paytm or any UPI app and scan this QR code</p>
           <div class="dupi-vpa-row">
-            <code class="dupi-vpa-code">${merchantConfig.upiId}</code>
+            <code class="dupi-vpa-code">${activeConfig.upiId}</code>
             <button type="button" class="dupi-copy-btn" data-copy-vpa="1">Copy UPI ID</button>
           </div>
           <button type="button" class="dupi-qr-paid-btn" data-qr-paid="1">I've Paid via QR</button>
@@ -465,7 +443,7 @@
           <span class="dupi-sticky-sub">UPI Instant Pay</span>
         </div>
         <button type="button" class="dupi-primary-btn" ${!cart.length ? "disabled" : ""}>
-          Pay ${formatINR(amount)}
+          Pay ${formatINR(amount)} via ${(UPI_OPTIONS.find((o) => o.id === selectedMode) || UPI_OPTIONS[0]).label}
         </button>
       </div>
     `;
@@ -491,16 +469,17 @@
     }
 
     const copyBtn = container.querySelector("[data-copy-vpa]");
-    if (copyBtn && merchantConfig?.upiId) {
+    const copyConfig = merchantConfig || DEFAULT_MERCHANT_CONFIG;
+    if (copyBtn && copyConfig?.upiId) {
       copyBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(merchantConfig.upiId);
+          await navigator.clipboard.writeText(copyConfig.upiId);
           copyBtn.textContent = "Copied!";
           setTimeout(() => {
             copyBtn.textContent = "Copy UPI ID";
           }, 1800);
         } catch {
-          copyBtn.textContent = merchantConfig.upiId;
+          copyBtn.textContent = copyConfig.upiId;
         }
       });
     }
