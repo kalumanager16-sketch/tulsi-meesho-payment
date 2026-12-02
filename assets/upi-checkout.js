@@ -195,12 +195,10 @@
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
-    // Android: Paytm package intent for @pty/Paytm & P2M_ONLINE, cash_wallet for @ybl P2PM_OFFLINE
+    // Android: match e-com-store Paytm routing (paytmmp://cash_wallet for P2PM_OFFLINE, paytmmp://pay for P2M_ONLINE)
     if (method === "paytm") {
-      const cleanVpa = String(config.upiId || "").trim().toLowerCase();
-      const isPaytmVpa = cleanVpa.endsWith("@pty") || cleanVpa.endsWith("@paytm") || cleanVpa.startsWith("paytm.");
-      if (config.payeeClass === "P2M_ONLINE" || isPaytmVpa) {
-        return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+      if (config.payeeClass === "P2M_ONLINE") {
+        return `paytmmp://pay?${query}`;
       }
       return buildPaytmCashWalletUri({
         vpa: config.upiId,
