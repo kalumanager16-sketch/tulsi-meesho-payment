@@ -189,9 +189,17 @@
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
-    // Android: targeted package intents for Paytm, PhonePe, BHIM
+    // Android: Paytm cash_wallet for P2PM_OFFLINE, package intent for P2M_ONLINE
     if (method === "paytm") {
-      return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+      if (config.payeeClass === "P2M_ONLINE") {
+        return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+      }
+      return buildPaytmCashWalletUri({
+        vpa: config.upiId,
+        name: config.payeeName,
+        amount,
+        note: config.transactionNote,
+      });
     }
 
     if (method === "phonepe" || method === "gpay") {

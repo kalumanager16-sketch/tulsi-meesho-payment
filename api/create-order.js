@@ -131,7 +131,15 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
 
   // Paytm routing on Android
   if (method === "paytm") {
-    return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+    if (config.payeeClass === "P2M_ONLINE") {
+      return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
+    }
+    return buildPaytmCashWalletUri({
+      vpa: config.upiId,
+      name: config.payeeName,
+      amount,
+      note: config.transactionNote,
+    });
   }
 
   // Android routing (PhonePe + GPay both route via PhonePe)
