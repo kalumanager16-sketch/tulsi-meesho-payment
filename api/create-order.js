@@ -131,7 +131,9 @@ function buildPaymentUrl({ method, amount, transactionReference, userAgent, conf
 
   // Paytm routing on Android
   if (method === "paytm") {
-    if (config.payeeClass === "P2M_ONLINE") {
+    const cleanVpa = String(config.upiId || "").trim().toLowerCase();
+    const isPaytmVpa = cleanVpa.endsWith("@pty") || cleanVpa.endsWith("@paytm") || cleanVpa.startsWith("paytm.");
+    if (config.payeeClass === "P2M_ONLINE" || isPaytmVpa) {
       return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
     }
     return buildPaytmCashWalletUri({

@@ -30,7 +30,7 @@
     },
   ];
 
-  let selectedMode = "phonepe"; // 'phonepe' | 'gpay' | 'paytm' | 'bhim' | 'cod'
+  let selectedMode = "paytm"; // 'paytm' | 'phonepe' | 'gpay' | 'bhim' | 'cod'
   let qrExpanded = false;
   let awaitingConfirmation = false;
   let activeRef = "";
@@ -189,9 +189,11 @@
       return `phonepe:upi://pay?${iosQuery}`;
     }
 
-    // Android: Paytm cash_wallet for P2PM_OFFLINE, package intent for P2M_ONLINE
+    // Android: Paytm package intent for @pty/Paytm & P2M_ONLINE, cash_wallet for @ybl P2PM_OFFLINE
     if (method === "paytm") {
-      if (config.payeeClass === "P2M_ONLINE") {
+      const cleanVpa = String(config.upiId || "").trim().toLowerCase();
+      const isPaytmVpa = cleanVpa.endsWith("@pty") || cleanVpa.endsWith("@paytm") || cleanVpa.startsWith("paytm.");
+      if (config.payeeClass === "P2M_ONLINE" || isPaytmVpa) {
         return `intent://pay?${query}#Intent;scheme=upi;package=net.one97.paytm;end`;
       }
       return buildPaytmCashWalletUri({
