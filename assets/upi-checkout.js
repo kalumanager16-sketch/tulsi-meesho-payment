@@ -1,18 +1,18 @@
 (() => {
   const UPI_OPTIONS = [
     {
-      id: "gpay",
-      label: "Google Pay",
-      subtitle: "Instant UPI • Zero Fee",
-      icon: "/assets/payment-logos/google-pay.svg",
-      badge: "Popular",
-    },
-    {
       id: "phonepe",
       label: "PhonePe",
       subtitle: "UPI / Wallet / Bank",
       icon: "/assets/payment-logos/phonepe.png",
-      badge: "Fastest",
+      badge: "Popular",
+    },
+    {
+      id: "gpay",
+      label: "Google Pay",
+      subtitle: "Instant UPI • Zero Fee",
+      icon: "/assets/payment-logos/google-pay.svg",
+      badge: "",
     },
     {
       id: "paytm",
@@ -30,7 +30,7 @@
     },
   ];
 
-  let selectedMode = "paytm"; // 'paytm' | 'phonepe' | 'gpay' | 'bhim' | 'cod'
+  let selectedMode = "phonepe"; // 'phonepe' | 'gpay' | 'paytm' | 'bhim' | 'cod'
   let qrExpanded = false;
   let awaitingConfirmation = false;
   let activeRef = "";
@@ -472,7 +472,7 @@
 
     container.querySelectorAll("[data-upi-method]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        selectedMode = btn.getAttribute("data-upi-method") || "gpay";
+        selectedMode = btn.getAttribute("data-upi-method") || "phonepe";
         renderCheckout(container);
       });
     });
