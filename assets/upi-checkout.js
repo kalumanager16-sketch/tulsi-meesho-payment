@@ -518,6 +518,16 @@
     if (!pmMain) return;
 
     let container = pmMain.querySelector(".direct-upi-checkout");
+
+    // Hide duplicate React bundle payment options & PayNow footer (inline-styled without .pm-section-card classes)
+    Array.from(pmMain.children).forEach((child) => {
+      if (child === container) return;
+      const text = child.textContent || "";
+      if (text.includes("PAY ONLINE") || text.includes("PayNow")) {
+        child.style.display = "none";
+      }
+    });
+
     if (!container) {
       if (isMetaInAppIOS()) {
         qrExpanded = true;
