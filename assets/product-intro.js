@@ -120,11 +120,10 @@
           '<h1 style="font-size:16px;font-weight:700;color:#111827;line-height:1.4;margin:0 0 8px 0;word-break:break-word;">' +
             escapeHtml(info.title) +
           '</h1>' +
-          '<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px;">' +
+          '<div style="display:flex;align-items:baseline;margin-bottom:4px;">' +
             '<span style="font-size:26px;font-weight:800;color:#111827;line-height:1.1;">' +
               escapeHtml(info.price) +
             '</span>' +
-            '<span style="font-size:12px;font-weight:700;color:#15803d;background:#dcfce7;padding:2px 8px;border-radius:999px;">Special Offer</span>' +
           '</div>' +
           '<p style="margin:0 0 12px 0;font-size:11.5px;color:#64748b;">Inclusive of all taxes • Dispatches within 24 hours</p>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;font-size:11.5px;color:#334155;font-weight:600;">' +
