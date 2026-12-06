@@ -5,7 +5,7 @@
       label: "PhonePe",
       subtitle: "UPI / Wallet / Bank",
       icon: "/assets/payment-logos/phonepe.png",
-      badge: "₹50 OFF with PhonePe",
+      badge: "Popular",
     },
     {
       id: "gpay",
@@ -304,8 +304,7 @@
 
     // Launch synchronously using fetched Vercel config or safe fallback (essential for iOS Safari)
     const activeConfig = merchantConfig || DEFAULT_MERCHANT_CONFIG;
-    const payableAmount = selectedMode === "phonepe" ? Math.max(1, amount - 50) : amount;
-    const paymentUrl = buildClientPaymentUrl(selectedMode, payableAmount, activeConfig, tr);
+    const paymentUrl = buildClientPaymentUrl(selectedMode, amount, activeConfig, tr);
     if (paymentUrl === "phonepe://") {
       try {
         navigator?.clipboard?.writeText?.(activeConfig.upiId);
@@ -354,9 +353,6 @@
 
   function renderCheckout(container) {
     const { cart, count, amount } = getCartSummary();
-    const isPhonePe = selectedMode === "phonepe";
-    const payableAmount = isPhonePe ? Math.max(1, amount - 50) : amount;
-    const phonePeDiscount = isPhonePe ? Math.max(0, amount - payableAmount) : 0;
 
     const optionsHtml = UPI_OPTIONS.map((opt) => {
       const checked = selectedMode === opt.id;
@@ -385,7 +381,7 @@
         <div class="dupi-confirm-card">
           <div class="dupi-confirm-title">Complete Your Payment Confirmation</div>
           <p class="dupi-confirm-desc">
-            Once your UPI transfer of <strong>${formatINR(payableAmount)}</strong> succeeds in PhonePe / Paytm / UPI app, tap Confirm Order below.
+            Once your UPI transfer of <strong>${formatINR(amount)}</strong> succeeds in PhonePe / Paytm / UPI app, tap Confirm Order below.
           </p>
           <div class="dupi-utr-row">
             <input type="text" class="dupi-utr-input" maxlength="12" inputmode="numeric" placeholder="Optional 12-digit UTR / Ref No." />
@@ -408,7 +404,7 @@
       <div class="dupi-summary-bar">
         <div>
           <div class="dupi-summary-label">${count} ${count === 1 ? "Item" : "Items"} • Instant Checkout</div>
-          <div class="dupi-summary-amount">${formatINR(payableAmount)}${phonePeDiscount > 0 ? ` <span style="font-size:12px;color:#15803d;font-weight:700;">(₹${phonePeDiscount} PhonePe OFF)</span>` : ""}</div>
+          <div class="dupi-summary-amount">${formatINR(amount)}</div>
         </div>
         <span class="dupi-safe-badge">100% Secure</span>
       </div>
@@ -435,17 +431,17 @@
             <span>Scan &amp; Pay using QR Code</span>
             <span>${qrExpanded ? "▲" : "▼"}</span>
           </button>
-          ${renderQrMarkup(payableAmount)}
+          ${renderQrMarkup(amount)}
         </div>
       </section>
 
       <div class="dupi-sticky-bar">
         <div class="dupi-sticky-info">
-          <span class="dupi-sticky-price">${formatINR(payableAmount)}</span>
-          <span class="dupi-sticky-sub">${phonePeDiscount > 0 ? `Saved ₹${phonePeDiscount} with PhonePe` : "UPI Instant Pay"}</span>
+          <span class="dupi-sticky-price">${formatINR(amount)}</span>
+          <span class="dupi-sticky-sub">UPI Instant Pay</span>
         </div>
         <button type="button" class="dupi-primary-btn" ${!cart.length ? "disabled" : ""}>
-          Pay ${formatINR(payableAmount)} via ${(UPI_OPTIONS.find((o) => o.id === selectedMode) || UPI_OPTIONS[0]).label}
+          Pay ${formatINR(amount)} via ${(UPI_OPTIONS.find((o) => o.id === selectedMode) || UPI_OPTIONS[0]).label}
         </button>
       </div>
     `;
